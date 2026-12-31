@@ -1,0 +1,8 @@
+# Local demo only: keep AERIS_API_TOKEN empty for this profile, or configure a
+# Prometheus authorization credentials_file out of band.
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: aeris
+    static_configs:
+      - targets: ["aeris:8080"]

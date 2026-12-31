@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aeris-ops"
+version = "0.1.0"
+description = "Bounded agentic AI operations runtime and LLM inference benchmark lab"
+requires-python = ">=3.10"
+dependencies = []
+readme = "README.md"
+
+[project.optional-dependencies]
+api = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+
+[project.scripts]
+aeris = "aeris.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["aeris*"]

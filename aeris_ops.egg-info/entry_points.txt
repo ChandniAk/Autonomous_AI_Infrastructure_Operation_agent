@@ -1,0 +1,2 @@
+[console_scripts]
+aeris = aeris.cli:main

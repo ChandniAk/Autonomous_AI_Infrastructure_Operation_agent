@@ -1,0 +1,120 @@
+{
+  "run_id": "0e2517d766144c6b87e8c350883a50c2",
+  "policy": "rl",
+  "mode": "simulation",
+  "scenario": "kv_pressure",
+  "status": "complete",
+  "plan": [
+    "Inspect telemetry",
+    "Collect baseline",
+    "Test isolated candidate configurations",
+    "Compare evidence against SLO and quality gates",
+    "Produce recommendation"
+  ],
+  "baseline": {
+    "p95_ms": 3253.54,
+    "output_tokens_s": 115.44,
+    "gpu_memory_pct": 98,
+    "gpu_util_pct": 87,
+    "queue_depth": 19,
+    "error_rate": 0.055,
+    "quality": 0.99,
+    "prefix_hit_rate": 0.1,
+    "healthy": true
+  },
+  "candidate_results": {
+    "trial_memory_budget": {
+      "p95_ms": 1270.91,
+      "output_tokens_s": 235.69,
+      "gpu_memory_pct": 83,
+      "gpu_util_pct": 85,
+      "queue_depth": 3,
+      "error_rate": 0.004,
+      "quality": 0.985,
+      "prefix_hit_rate": 0.12,
+      "healthy": true
+    }
+  },
+  "selected_candidate": "trial_memory_budget",
+  "recommendation": "Evaluate a smaller per-request context budget; reject quality regressions.",
+  "selected_metrics": {
+    "p95_ms": 1270.91,
+    "output_tokens_s": 235.69,
+    "gpu_memory_pct": 83,
+    "gpu_util_pct": 85,
+    "queue_depth": 3,
+    "error_rate": 0.004,
+    "quality": 0.985,
+    "prefix_hit_rate": 0.12,
+    "healthy": true
+  },
+  "success": true,
+  "reward": 9.0,
+  "steps": 4,
+  "p95_improvement_pct": 60.94,
+  "throughput_improvement_pct": 104.17,
+  "approval_required_for_real_change": true,
+  "trace": [
+    {
+      "step": 1,
+      "action": "inspect_metrics",
+      "source": "rl",
+      "observation": {
+        "p95_ms": 3253.54,
+        "output_tokens_s": 115.44,
+        "gpu_memory_pct": 98,
+        "gpu_util_pct": 87,
+        "queue_depth": 19,
+        "error_rate": 0.055,
+        "quality": 0.99,
+        "prefix_hit_rate": 0.1,
+        "healthy": true
+      },
+      "reward": -0.25
+    },
+    {
+      "step": 2,
+      "action": "benchmark_baseline",
+      "source": "rl",
+      "observation": {
+        "p95_ms": 3253.54,
+        "output_tokens_s": 115.44,
+        "gpu_memory_pct": 98,
+        "gpu_util_pct": 87,
+        "queue_depth": 19,
+        "error_rate": 0.055,
+        "quality": 0.99,
+        "prefix_hit_rate": 0.1,
+        "healthy": true
+      },
+      "reward": -0.25
+    },
+    {
+      "step": 3,
+      "action": "trial_memory_budget",
+      "source": "rl",
+      "observation": {
+        "p95_ms": 1270.91,
+        "output_tokens_s": 235.69,
+        "gpu_memory_pct": 83,
+        "gpu_util_pct": 85,
+        "queue_depth": 3,
+        "error_rate": 0.004,
+        "quality": 0.985,
+        "prefix_hit_rate": 0.12,
+        "healthy": true
+      },
+      "reward": -0.25
+    },
+    {
+      "step": 4,
+      "action": "finish",
+      "source": "rl",
+      "observation": {
+        "recommendation": "trial_memory_budget",
+        "meets_slo": true
+      },
+      "reward": 9.75
+    }
+  ]
+}

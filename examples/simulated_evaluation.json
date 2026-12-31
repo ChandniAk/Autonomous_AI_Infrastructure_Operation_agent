@@ -1,0 +1,47 @@
+{
+  "rule": {
+    "mode": "simulation",
+    "split": "test",
+    "policy": "rule",
+    "episodes": 100,
+    "success_rate": 1,
+    "mean_steps": 8,
+    "mean_reward": 7.55,
+    "per_scenario": {
+      "queue_saturation": 1,
+      "kv_pressure": 1,
+      "repeated_prefix": 1,
+      "worker_unhealthy": 1
+    }
+  },
+  "heuristic": {
+    "mode": "simulation",
+    "split": "test",
+    "policy": "heuristic",
+    "episodes": 100,
+    "success_rate": 1,
+    "mean_steps": 4,
+    "mean_reward": 9.0,
+    "per_scenario": {
+      "queue_saturation": 1,
+      "kv_pressure": 1,
+      "repeated_prefix": 1,
+      "worker_unhealthy": 1
+    }
+  },
+  "rl": {
+    "mode": "simulation",
+    "split": "test",
+    "policy": "rl",
+    "episodes": 100,
+    "success_rate": 1,
+    "mean_steps": 4,
+    "mean_reward": 9.0,
+    "per_scenario": {
+      "queue_saturation": 1,
+      "kv_pressure": 1,
+      "repeated_prefix": 1,
+      "worker_unhealthy": 1
+    }
+  }
+}

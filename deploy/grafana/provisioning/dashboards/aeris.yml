@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: AERIS
+    type: file
+    folder: AERIS
+    options:
+      path: /var/lib/grafana/dashboards

@@ -1,0 +1,37 @@
+services:
+  aeris:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      AERIS_API_TOKEN: ${AERIS_API_TOKEN:-}
+      AERIS_LLM_URL: ${AERIS_LLM_URL:-http://host.docker.internal:8000/v1}
+      AERIS_MODEL: ${AERIS_MODEL:-Qwen/Qwen3-4B}
+      AERIS_LLM_KEY: ${AERIS_LLM_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - aeris-data:/data
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: ["monitoring"]
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on: [aeris]
+  grafana:
+    image: grafana/grafana:12.1.1
+    profiles: ["monitoring"]
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me-local}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on: [prometheus]
+volumes:
+  aeris-data:
